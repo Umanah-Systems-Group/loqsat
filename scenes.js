@@ -54,7 +54,7 @@
         p.y -= p.v * dt; p.ph += dt * 1.6; if (p.y < -4) { Object.assign(p, make()); p.y = h + 4; }
         const pull = 1 - Math.min(1, Math.abs(p.x - cx) / (w * 0.55)); // denser and brighter near the badge
         const a = p.a * (0.55 + 0.45 * Math.sin(p.ph)) * (0.35 + 0.65 * pull);
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = `rgba(255, 214, 115, ${a.toFixed(3)})`; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = `rgba(231, 231, 231, ${a.toFixed(3)})`; ctx.fill();
       });
     }
     const loop = (t) => { raf = on ? requestAnimationFrame(loop) : 0; draw(Math.min(0.05, (t - last) / 1000 || 0)); last = t; };

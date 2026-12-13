@@ -17,7 +17,7 @@
   if ('outputColorSpace' in renderer) renderer.outputColorSpace = T.LinearSRGBColorSpace || 'srgb-linear';
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(DPR);
-  renderer.setClearColor(0x02040a, 1);
+  renderer.setClearColor(0x040404, 1);
 
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(30, 1, 0.05, 400);
@@ -122,11 +122,11 @@
   });
   const GROUPS = [
     // the sign-in's colours; alpha dims the crowded groups so the Earth stays readable through them
-    { key: 'starlink', re: /^STARLINK/, color: 0x8FE8FF, alpha: 0.55, scale: 0.8 },
-    { key: 'oneweb', re: /^ONEWEB/, color: 0xBAA3FF, alpha: 0.9, scale: 1.1 },
-    { key: 'nav', re: /NAVSTAR|GPS |GLONASS|GALILEO|GSAT0|BEIDOU|IRNSS|QZS/, color: 0xFFD673, alpha: 1, scale: 1.6 },
-    { key: 'stations', re: /^(ISS \(|CSS \(|TIANGONG)/, color: 0xFF7A66, alpha: 1, scale: 2.4 },
-    { key: 'other', re: /./, color: 0x7FA0FF, alpha: 0.5, scale: 0.85 }
+    { key: 'starlink', re: /^STARLINK/, color: 0xE3E3E3, alpha: 0.55, scale: 0.8 },
+    { key: 'oneweb', re: /^ONEWEB/, color: 0xC3C3C3, alpha: 0.9, scale: 1.1 },
+    { key: 'nav', re: /NAVSTAR|GPS |GLONASS|GALILEO|GSAT0|BEIDOU|IRNSS|QZS/, color: 0xE7E7E7, alpha: 1, scale: 1.6 },
+    { key: 'stations', re: /^(ISS \(|CSS \(|TIANGONG)/, color: 0xC1C1C1, alpha: 1, scale: 2.4 },
+    { key: 'other', re: /./, color: 0xC1C1C1, alpha: 0.5, scale: 0.85 }
   ];
   const sat = window.satellite, cat = window.LOQSAT_CATALOGUE;
   const rows = (sat && cat && cat.rows) || [];
@@ -200,13 +200,13 @@
   const conj = { active: false, P: new T.Vector3(), aim: new T.Vector3(0, 0, 1), a: null, b: null, tca: 0, phase: 0, raise: 0 };
   const lineMat = (hex, op) => new T.LineBasicMaterial({ color: hex, transparent: true, opacity: op, depthWrite: false });
   const ringGeo = (u, v, r) => { const p = []; for (let i = 0; i <= 256; i++) { const t = i / 256 * 2 * Math.PI; p.push(u.clone().multiplyScalar(Math.cos(t) * r).add(v.clone().multiplyScalar(Math.sin(t) * r))); } return new T.BufferGeometry().setFromPoints(p); };
-  const ringA = new T.Line(new T.BufferGeometry(), lineMat(0xFF8A5C, 0.95)), ringB = new T.Line(new T.BufferGeometry(), lineMat(0x47D7EA, 0.95));
-  const ringA0 = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0xFF8A5C, dashSize: 0.02, gapSize: 0.02, transparent: true, opacity: 0.6 }));
+  const ringA = new T.Line(new T.BufferGeometry(), lineMat(0xCACACA, 0.95)), ringB = new T.Line(new T.BufferGeometry(), lineMat(0xD9D9D9, 0.95));
+  const ringA0 = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0xCACACA, dashSize: 0.02, gapSize: 0.02, transparent: true, opacity: 0.6 }));
   [ringA, ringB, ringA0].forEach((l) => { l.visible = false; scene.add(l); });
   const pairGeo = new T.BufferGeometry(); pairGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(6), 3));
   pairGeo.setAttribute('color', new T.BufferAttribute(new Float32Array([1.0, 0.541, 0.361, 0.278, 0.843, 0.918]), 3));
   const pair = new T.Points(pairGeo, pointMat(13)); pair.visible = false; pair.frustumCulled = false; pair.renderOrder = 3; scene.add(pair);
-  const marker = new T.Mesh(new T.RingGeometry(0.018, 0.024, 48), new T.MeshBasicMaterial({ color: 0xFF8A5C, transparent: true, side: T.DoubleSide, depthWrite: false }));
+  const marker = new T.Mesh(new T.RingGeometry(0.018, 0.024, 48), new T.MeshBasicMaterial({ color: 0xCACACA, transparent: true, side: T.DoubleSide, depthWrite: false }));
   marker.visible = false; scene.add(marker);
 
   // ---- where the visitor is, roughly, from the browser's time zone (no permission asked, nothing stored or sent) ----
@@ -228,7 +228,7 @@
     return { lat: 20 * rad, lon: -new Date().getTimezoneOffset() / 60 * 15 * rad }; // fall back to the UTC offset
   })();
   const localTime = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const pin = new T.Mesh(new T.RingGeometry(0.014, 0.022, 48), new T.MeshBasicMaterial({ color: 0xFFD673, transparent: true, side: T.DoubleSide, depthWrite: false }));
+  const pin = new T.Mesh(new T.RingGeometry(0.014, 0.022, 48), new T.MeshBasicMaterial({ color: 0xE7E7E7, transparent: true, side: T.DoubleSide, depthWrite: false }));
   scene.add(pin);
   const pinEl = document.createElement('div'); pinEl.className = 'sat-label you-label'; pinEl.setAttribute('aria-hidden', 'true'); labelHost.appendChild(pinEl);
   const herePos = new T.Vector3();
