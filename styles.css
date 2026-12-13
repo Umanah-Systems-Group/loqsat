@@ -912,3 +912,13 @@ input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 
   .footer .cols { justify-content: center; text-align: center; }
   .footer .cols ul { justify-content: center; }
 }
+
+/* simulation result (centred on every width) */
+.sim-head { display: grid; justify-items: center; text-align: center; gap: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); margin-bottom: var(--space-2xl); }
+.sim-head h2 { max-width: 22ch; margin-inline: auto; }
+.sim-head p { max-width: 60ch; margin-inline: auto; color: var(--color-ink-2); }
+.sim-badge { justify-self: center; letter-spacing: 0.08em; }
+.sim-figures > div { text-align: center; justify-items: center; padding-inline: var(--space-lg); }
+.sim-figures > div + div { padding-left: var(--space-lg); }
+.sim-more { text-align: center; margin-top: var(--space-xl); }
+@media (max-width: 52rem) { .sim-figures > div, .sim-figures > div + div { padding-inline: 0; } }
