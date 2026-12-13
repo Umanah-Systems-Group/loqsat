@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <meta name="description" content="LoqSat is a neutral coordination layer for space. It routes collision warnings to both satellite operators at once, carries the maneuver they agree on, and keeps a tamper-evident record regulators and insurers can check.">
 <link rel="canonical" href="https://www.loqsat.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -302,6 +302,23 @@
         </form>
       </div>
       <p class="planner-note">Illustrative orbital mechanics for a sample event: a small push along the orbit moves where the satellite arrives by about 3 × push × time to closest approach. Not a screening or a maneuver recommendation.</p>
+    </div>
+  </section>
+
+  <!-- SIMULATION RESULT -->
+  <section class="section section--tint sim-result" id="results" aria-labelledby="sim-h">
+    <div class="container">
+      <div class="sim-head" data-reveal>
+        <span class="status next sim-badge">SIMULATED</span>
+        <h2 id="sim-h">Every tracked object against every other, 7 days.</h2>
+        <p>I checked 32,583 tracked objects against each other over 7 days, on one computer. A brute-force cross-check agreed 177 of 177 times. Then I compared it with the official public collision warnings.</p>
+      </div>
+      <div class="figures sim-figures" data-reveal="2">
+        <div><span class="big">32,583</span><span>Tracked objects, each checked against every other</span><span class="src">7 days, 19.5 minutes on one computer</span></div>
+        <div><span class="big">177<small>/177</small></span><span>Checks where a brute-force cross-check agreed</span><span class="src">Every one agreed</span></div>
+        <div><span class="big">92<small>/129</small></span><span>Official public collision warnings it also found</span><span class="src">91% of those within days 0 to 3</span></div>
+      </div>
+      <p class="sim-more"><a class="btn" href="https://app.loqsat.com/wiki?page=all-vs-all-screen-2026-12" target="_blank" rel="noopener">Read the full report</a></p>
     </div>
   </section>
 
