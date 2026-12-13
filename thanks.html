@@ -11,17 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090C10;--surface:#0E1218;--card:#131820;
+  --bg:#0C0C0C;--surface:#121212;--card:#181818;
   --rule:rgba(255,255,255,0.07);--muted:rgba(255,255,255,0.3);
   --body:rgba(255,255,255,0.6);--light:rgba(255,255,255,0.88);
-  --white:#F0F4F8;--accent:#F5A623;--accent2:#C47D0E;
+  --white:#F4F4F4;--accent:#DCDCDC;--accent2:#C1C1C1;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;font-size:16px;}
 body{background:var(--bg);color:var(--light);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;min-height:100vh;display:flex;flex-direction:column;}
 body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;}
-.grid-lines{position:fixed;inset:0;background-image:linear-gradient(rgba(245,166,35,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(245,166,35,0.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0;}
-nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(9,12,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rule);}
+.grid-lines{position:fixed;inset:0;background-image:linear-gradient(rgba(220,220,220,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(220,220,220,0.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0;}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(12,12,12,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--rule);}
 .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.12em;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:8px;}
 .nav-logo-mark{width:22px;height:22px;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;}
 .nav-logo-mark span{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--accent);}
@@ -29,11 +29,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:cen
 .accent-bar{height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:140px 24px 80px;position:relative;z-index:1;}
 .thanks-wrap{max-width:640px;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.thanks-icon{width:72px;height:72px;border:1px solid rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:40px;animation:iconPulse 3s ease-in-out infinite;}
-.thanks-icon::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(245,166,35,0.12);animation:ringExpand 2.5s ease-out infinite;}
-.thanks-icon::after{content:'';position:absolute;inset:-20px;border:1px solid rgba(245,166,35,0.05);animation:ringExpand 2.5s ease-out 0.5s infinite;}
+.thanks-icon{width:72px;height:72px;border:1px solid rgba(220,220,220,0.3);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:40px;animation:iconPulse 3s ease-in-out infinite;}
+.thanks-icon::before{content:'';position:absolute;inset:-8px;border:1px solid rgba(220,220,220,0.12);animation:ringExpand 2.5s ease-out infinite;}
+.thanks-icon::after{content:'';position:absolute;inset:-20px;border:1px solid rgba(220,220,220,0.05);animation:ringExpand 2.5s ease-out 0.5s infinite;}
 .thanks-icon svg{position:relative;z-index:1;}
-@keyframes iconPulse{0%,100%{border-color:rgba(245,166,35,0.3);box-shadow:0 0 0 rgba(245,166,35,0);}50%{border-color:rgba(245,166,35,0.6);box-shadow:0 0 32px rgba(245,166,35,0.12);}}
+@keyframes iconPulse{0%,100%{border-color:rgba(220,220,220,0.3);box-shadow:0 0 0 rgba(220,220,220,0);}50%{border-color:rgba(220,220,220,0.6);box-shadow:0 0 32px rgba(220,220,220,0.12);}}
 @keyframes ringExpand{0%{transform:scale(1);opacity:0.8;}100%{transform:scale(1.6);opacity:0;}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
 .thanks-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:14px;animation:fadeUp 0.7s ease 0.1s both;}
@@ -44,7 +44,7 @@ h1 .acc{color:var(--accent);}
 .thanks-body strong{color:var(--light);font-weight:500;}
 .thanks-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.7s ease 0.5s both;}
 .btn-primary{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:14px 36px;text-decoration:none;font-weight:500;transition:background 0.2s,transform 0.15s,box-shadow 0.2s;display:inline-block;}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(245,166,35,0.3);}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(220,220,220,0.3);}
 .thanks-divider{width:1px;height:60px;background:var(--rule);margin:48px auto;animation:fadeUp 0.7s ease 0.65s both;}
 .thanks-nav{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;animation:fadeUp 0.7s ease 0.75s both;}
 .thanks-nav a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
@@ -74,7 +74,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--rule);padding:32px
 <main>
   <div class="thanks-wrap">
     <div class="thanks-icon">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DCDCDC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
     </div>
